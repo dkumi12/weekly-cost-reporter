@@ -1,0 +1,10 @@
+# Example terraform.tfvars
+# Copy this to terraform.tfvars and customize
+
+aws_region          = "us-east-1"
+environment         = "prod"
+project_name        = "cloud-cost-reporter"
+alert_threshold     = 50.0
+currency            = "USD"
+schedule_expression = "rate(7 days)"  # Weekly
+email_subscription  = "your-email@example.com"  # REQUIRED: Set your email

@@ -1,0 +1,93 @@
+{
+  "project": "cloud-cost-calculator",
+  "currency": "USD ",
+  "generated_at": "2026-01-16T09:00:40.647800Z",
+  "window": {
+    "current": {
+      "start": "2026-01-09",
+      "end": "2026-01-15"
+    },
+    "previous": {
+      "start": "2026-01-02",
+      "end": "2026-01-08"
+    }
+  },
+  "totals": {
+    "current": 4.22,
+    "previous": 2.0,
+    "delta": 2.22,
+    "pct_change": 111.0
+  },
+  "services": [
+    {
+      "service": "EC2 - Other",
+      "current": 1.86,
+      "previous": 0.07,
+      "delta": 1.79,
+      "pct_change": 2600.0
+    },
+    {
+      "service": "Amazon Bedrock",
+      "current": 0.8,
+      "previous": 0.37,
+      "delta": 0.43,
+      "pct_change": 116.77
+    },
+    {
+      "service": "Amazon Simple Queue Service",
+      "current": 0.0,
+      "previous": 0.0,
+      "delta": 0.0,
+      "pct_change": 0.0
+    },
+    {
+      "service": "AWS Cost Explorer",
+      "current": 0.12,
+      "previous": 0.12,
+      "delta": 0.0,
+      "pct_change": 0.0
+    },
+    {
+      "service": "Amazon DynamoDB",
+      "current": 0.0,
+      "previous": 0.0,
+      "delta": 0.0,
+      "pct_change": 0.0
+    },
+    {
+      "service": "AWS Lambda",
+      "current": 0.0,
+      "previous": 0.0,
+      "delta": 0.0,
+      "pct_change": 2.34
+    },
+    {
+      "service": "Amazon Elastic File System",
+      "current": 0.0,
+      "previous": 0.0,
+      "delta": 0.0,
+      "pct_change": 0.0
+    },
+    {
+      "service": "AWS Key Management Service",
+      "current": 0.0,
+      "previous": 0.0,
+      "delta": 0.0,
+      "pct_change": 0.0
+    },
+    {
+      "service": "Amazon Simple Notification Service",
+      "current": 0.0,
+      "previous": 0.0,
+      "delta": 0.0,
+      "pct_change": 0.0
+    },
+    {
+      "service": "Amazon Virtual Private Cloud",
+      "current": 1.44,
+      "previous": 1.44,
+      "delta": 0.0,
+      "pct_change": 0.0
+    }
+  ]
+}

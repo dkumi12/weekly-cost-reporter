@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Cost Calc - Retro UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, #0f0f1a, #050510);
+      color: #00ffcc;
+      font-family: 'Press Start 2P', monospace;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #00ffcc;
+      border-bottom: 2px solid #08f7fe;
+    }
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem;
+    }
+    .box {
+      background: #0a0a18;
+      border: 2px solid #08f7fe;
+      border-radius: 8px;
+      padding: 1.2rem;
+      width: 300px;
+      color: #00ffcc;
+      box-shadow: 0 0 12px #08f7fe44;
+    }
+    .box h2 {
+      font-size: 0.8rem;
+      color: #53f0fc;
+    }
+    .box .value {
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      color: #53ffa3;
+    }
+    .timestamp, .window {
+      color: #ff5bf7;
+      font-size: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .chart-box {
+      width: 90%;
+      height: 280px;
+      margin: 1rem auto 2rem;
+      border: 2px solid #08f7fe;
+      background: #0a0a18;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow: hidden;
+    }
+    canvas { width: 100% !important; height: 100% !important; }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.6rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🌩️ CLOUD COST CALC — Weekly AWS Spend & Alerts (CRT MODE)
+  </header>
+
+  <section class="dashboard">
+    <div class="box">
+      <h2>Current 7-day Total</h2>
+      <div class="value" id="current-total">--</div>
+      <div class="timestamp" id="last-updated">Loading...</div>
+    </div>
+    <div class="box">
+      <h2>Previous 7-day Total</h2>
+      <div class="value" id="previous-total">--</div>
+      <div class="window" id="window-range">--</div>
+    </div>
+    <div class="box">
+      <h2>Change (Δ / %)</h2>
+      <div class="value" id="delta">--</div>
+      <div id="pct-change" style="font-size: 0.6rem; margin-top: 0.5rem;">--</div>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <canvas id="costChart"></canvas>
+  </section>
+
+  <footer>
+    Built by David Osei Kumi
+  </footer>
+
+  <script>
+  fetch("report.json")
+    .then(res => res.json())
+    .then(data => {
+      // Update dashboard totals
+      document.getElementById('current-total').innerText = `USD ${data.totals.current.toFixed(2)}`;
+      document.getElementById('previous-total').innerText = `USD ${data.totals.previous.toFixed(2)}`;
+      document.getElementById('delta').innerText = `USD ${data.totals.delta.toFixed(2)}`;
+
+      const pct = data.totals.pct_change.toFixed(2);
+      const pctElem = document.getElementById('pct-change');
+      pctElem.innerText = `${pct}%`;
+      pctElem.style.color = pct >= 0 ? '#53ffa3' : '#ff4d6d';
+
+      // Show billing window instead of system time
+      document.getElementById('last-updated').innerText = `Data available up to: ${data.window.current.end}`;
+      document.getElementById('window-range').innerText = `Window: ${data.window.previous.start} → ${data.window.previous.end}`;
+
+      // Chart setup
+      const services = data.services.filter(s => s.current > 0 || s.previous > 0);
+      const labels = services.map(s => s.service);
+      const deltas = services.map(s => s.delta);
+
+      const ctx = document.getElementById('costChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `Cost Δ (${data.currency.trim()})`,
+            data: deltas,
+            backgroundColor: deltas.map(v => v >= 0 ? 'rgba(0, 255, 180, 0.7)' : 'rgba(255, 50, 80, 0.7)'),
+            borderColor: deltas.map(v => v >= 0 ? 'rgba(0, 255, 180, 1)' : 'rgba(255, 50, 80, 1)'),
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#8efff6' },
+              grid: { color: '#202040' }
+            },
+            x: {
+              ticks: { color: '#8efff6' },
+              grid: { color: '#202040' }
+            }
+          },
+          plugins: { legend: { labels: { color: '#8efff6' } } }
+        }
+      });
+    })
+    .catch(err => {
+      console.error("Failed to load report.json", err);
+    });
+</script>
+</body>
+</html>

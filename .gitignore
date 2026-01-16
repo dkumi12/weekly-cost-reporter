@@ -30,3 +30,12 @@ Thumbs.db
 
 # Test output
 output.json
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!terraform.tfvars.example
+.terraform/
+.terraform.lock.hcl
+lambda_package.zip
